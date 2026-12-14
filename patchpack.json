@@ -2,9 +2,14 @@
   "format": 1,
   "steps": [
     {
+      "op": "copy",
+      "source": "files/note.txt",
+      "path": "common/Documentation/abk-example-sdk.txt"
+    },
+    {
       "op": "append",
-      "path": "common/Makefile",
-      "text": "# ABK example_build_note"
+      "path": "common/Documentation/abk-example-sdk.txt",
+      "text": "ABK SDK append example."
     }
   ]
 }

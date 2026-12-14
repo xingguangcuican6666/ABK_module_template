@@ -1,0 +1,6 @@
+diff --git a/Documentation/abk-example-all.txt b/Documentation/abk-example-all.txt
+new file mode 100644
+--- /dev/null
++++ b/Documentation/abk-example-all.txt
+@@ -0,0 +1 @@
++ABK example: common

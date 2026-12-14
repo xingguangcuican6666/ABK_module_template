@@ -1,8 +1,8 @@
 id=example_build_note
 name=Example Build Note
-version=1.0.0
-versionCode=100
+version=1.1.0
+versionCode=110
 priority=50
-description=Append a comment to the kernel Makefile
+description=SDK and Linux patch examples in Documentation/
 abkSchema=1
 abkType=feature

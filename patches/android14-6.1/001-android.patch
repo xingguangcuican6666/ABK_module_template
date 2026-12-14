@@ -1,0 +1,6 @@
+diff --git a/common/Documentation/abk-example-android.txt b/common/Documentation/abk-example-android.txt
+new file mode 100644
+--- /dev/null
++++ b/common/Documentation/abk-example-android.txt
+@@ -0,0 +1 @@
++ABK example: android14-6.1
