@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "steps": [
+    {
+      "op": "append",
+      "path": "common/Makefile",
+      "text": "# ABK example_build_note"
+    }
+  ]
+}
