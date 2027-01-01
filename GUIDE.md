@@ -93,3 +93,9 @@ abkControlApi=1
 The same common-tree driver works independently of the Root provider. With an ABK v1 build host and SDK, replace patchpack.json with files/settings/patchpack.settings.json and add the two properties above. Match .id to the manifest id. Use unique filenames. Keep callback data alive and never reenter the registry. Callbacks return zero or negative errno. The driver sets boot defaults. Reset writes the declared defaults and skips read-only counters.
 
 Flash the resulting kernel and open Settings → Plugin settings. Enabling logging increments the message counter. The example resets on reboot. Existing providers authenticate through ABK Control. A standalone system must explicitly provision the trusted manager for access. Unmodified templates register nothing.
+
+### 跨重启保存 / Persistence
+
+默认示例使用 `"storage": "runtime"`。如需由 ABK 在用户解锁后恢复已修改的设置，将 settings.json 根节点的 storage 改为 persistent，重新构建并刷入。在 ABK 中修改日志格式和日志上限，重启并解锁，核对两个值。只读计数不会被写入。点击恢复默认后再次重启，不应恢复旧值。应用被强行停止、启动广播受限或权限尚未就绪时，请打开设置页触发补偿读取。内核版本或插件描述变化后重新配置。插件自行持久化时使用 plugin。
+
+Use runtime for boot defaults, persistent for ABK-managed restoration of verified edits after unlock, or plugin for driver-managed storage. Restore requires a compatible app and SDK. Never rely on the app to initialize the driver during early boot.
