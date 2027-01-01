@@ -2,16 +2,20 @@
   "schema": 1,
   "title": "Example Build Note",
   "storage": "runtime",
+  "i18n": {
+    "zh": {"Example Build Note":"构建日志示例","Kernel log":"内核日志","Log changes":"记录设置变化","Message format":"消息格式","Key only":"仅键名","Key and value":"键名和值","Log every N changes":"每隔几次变化记录一次","Maximum messages per boot":"本次启动最多记录条数","Messages this boot":"本次启动已记录条数"},
+    "ru": {"Example Build Note":"Пример журнала","Kernel log":"Журнал ядра","Log changes":"Записывать изменения","Message format":"Формат сообщения","Key only":"Только ключ","Key and value":"Ключ и значение","Log every N changes":"Интервал записи","Maximum messages per boot":"Лимит записей","Messages this boot":"Число записей"}
+  },
   "groups": [
     {
       "id": "logging",
       "title": "Kernel log",
       "items": [
         {"id": "enabled", "type": "switch", "title": "Log changes", "default": false},
-        {"id": "mode", "type": "select", "title": "Message format", "default": 0,
+        {"id": "mode", "visibleWhen": {"id":"enabled","equals":1}, "type": "select", "title": "Message format", "default": 0,
          "options": [{"value": 0, "label": "Key only"}, {"value": 1, "label": "Key and value"}]},
-        {"id": "every", "type": "slider", "title": "Log every N changes", "min": 1, "max": 10, "step": 1, "default": 1},
-        {"id": "limit", "type": "number", "title": "Maximum messages per boot", "min": 1, "max": 100, "step": 1, "default": 10},
+        {"id": "every", "visibleWhen": {"id":"enabled","equals":1}, "type": "slider", "title": "Log every N changes", "min": 1, "max": 10, "step": 1, "default": 1},
+        {"id": "limit", "visibleWhen": {"id":"enabled","equals":1}, "type": "number", "title": "Maximum messages per boot", "min": 1, "max": 100, "step": 1, "default": 10},
         {"id": "messages", "type": "info", "title": "Messages this boot"}
       ]
     }

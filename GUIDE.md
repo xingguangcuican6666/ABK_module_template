@@ -99,3 +99,9 @@ Flash the resulting kernel and open Settings → Plugin settings. Enabling loggi
 默认示例使用 `"storage": "runtime"`。如需由 ABK 在用户解锁后恢复已修改的设置，将 settings.json 根节点的 storage 改为 persistent，重新构建并刷入。在 ABK 中修改日志格式和日志上限，重启并解锁，核对两个值。只读计数不会被写入。点击恢复默认后再次重启，不应恢复旧值。应用被强行停止、启动广播受限或权限尚未就绪时，请打开设置页触发补偿读取。内核版本或插件描述变化后重新配置。插件自行持久化时使用 plugin。
 
 Use runtime for boot defaults, persistent for ABK-managed restoration of verified edits after unlock, or plugin for driver-managed storage. Restore requires a compatible app and SDK. Never rely on the app to initialize the driver during early boot.
+
+### 页面联动 / Display rules
+
+示例在 i18n 中提供中文和俄文，未匹配时使用原文。开启日志后，visibleWhen 会显示格式、间隔和上限。条件只能引用之前声明的开关（0 或 1）或单选值。隐藏项保留原值。需要下次启动生效的可写项可声明 restartRequired 为 true，驱动应保存待生效值并允许立即回读，客户端仅提示。
+
+The sample translates labels with i18n. Enable logging to reveal the dependent controls. Conditions can refer to earlier switches or select fields. A restartRequired flag only displays a notice. Drivers must expose the staged value immediately.
