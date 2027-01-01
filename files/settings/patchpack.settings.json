@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "steps": [
+    {
+      "op": "copy",
+      "source": "files/settings/example_build_note.c",
+      "path": "common/drivers/abk_example_build_note.c"
+    },
+    {
+      "op": "append",
+      "path": "common/drivers/Makefile",
+      "text": "obj-y += abk_example_build_note.o"
+    }
+  ]
+}
