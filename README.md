@@ -15,3 +15,9 @@ Publish the repository URL, ID and version in your catalog. A standalone module 
 [ABK](https://github.com/xingguangcuican6666/ABK) · [开发指南](https://github.com/xingguangcuican6666/ABK/blob/dev/docs/templates.md)
 
 [完整目录与补丁教程 / SDK and Linux patch walkthrough](GUIDE.md)
+
+## 可选的设备端插件设置 / Optional device settings
+
+默认模板不注册设置。需要在刷入内核后显示原生开关时，参照 [插件设置示例](GUIDE.md#plugin-settings)。无需伴生应用或 WebUI。
+
+The default pack registers no settings. Follow the [plugin example](GUIDE.md#plugin-settings) for a native switch after flashing. No companion app or WebUI is required.

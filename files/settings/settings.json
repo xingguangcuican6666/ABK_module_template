@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "title": "Example Build Note",
+  "storage": "runtime",
+  "groups": [
+    {
+      "id": "logging",
+      "title": "Kernel log",
+      "items": [
+        {"id": "enabled", "type": "switch", "title": "Log changes", "default": false},
+        {"id": "mode", "type": "select", "title": "Message format", "default": 0,
+         "options": [{"value": 0, "label": "Key only"}, {"value": 1, "label": "Key and value"}]},
+        {"id": "every", "type": "slider", "title": "Log every N changes", "min": 1, "max": 10, "step": 1, "default": 1},
+        {"id": "limit", "type": "number", "title": "Maximum messages per boot", "min": 1, "max": 100, "step": 1, "default": 10},
+        {"id": "messages", "type": "info", "title": "Messages this boot"}
+      ]
+    }
+  ]
+}
